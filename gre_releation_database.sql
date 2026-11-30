@@ -208,6 +208,9 @@ CREATE TABLE "policy_rag_results" (
   "clauses" jsonb NOT NULL DEFAULT '[]'::jsonb,
   "reviews" jsonb NOT NULL DEFAULT '[]'::jsonb,
   "evidence_gaps" text,
+  "review_result" jsonb,
+  CONSTRAINT "policy_rag_results_review_result_object_check"
+    CHECK (jsonb_typeof(review_result) = 'object'),
   CONSTRAINT "policy_rag_results_clauses_array_check"
     CHECK (jsonb_typeof(clauses) = 'array'),
   CONSTRAINT "policy_rag_results_reviews_array_check"
@@ -225,6 +228,7 @@ COMMENT ON TABLE "policy_rag_results" IS '독립 RAG 결과. orchestrator_runs.r
 COMMENT ON COLUMN "policy_rag_results"."clauses" IS '검색된 정책 발췌. 각 항목은 chunkId, policyName, articleTitle, articleNumber, originalTextEn, officialUrl을 담는다.';
 COMMENT ON COLUMN "policy_rag_results"."reviews" IS '조항별 검토. 각 항목은 chunkId, applicability, reason, missingInformation을 담는다.';
 COMMENT ON COLUMN "policy_rag_results"."evidence_gaps" IS '사건에서 추가로 확인할 거래 사실이나 준비할 증빙에 대한 보완 노트.';
+COMMENT ON COLUMN "policy_rag_results"."review_result" IS '멀티에이전트가 사용하는 구조화된 정책 검토 결과.';
 COMMENT ON COLUMN "policy_vector_store"."metadata" IS '필수 키는 platform, site, sourceUrl, policyTitle, updatedAt이다. updatedAt은 마지막 정상 적재 시각이다.';
 
 CREATE TABLE "case_interactions" (
