@@ -544,14 +544,9 @@ Table orchestrator_runs {
 
 Table policy_rag_results {
   id bigint [pk, increment, note: '정책 RAG 결과의 고유 ID.']
-  clauses jsonb [not null, default: `'[]'::jsonb`, note: '응답의 clauses 배열. 항목은 chunkId, policyName, articleTitle, articleNumber, originalTextEn, officialUrl을 담는다.']
-  reviews jsonb [not null, default: `'[]'::jsonb`, note: '응답의 reviews 배열. 항목은 chunkId, applicability, reason, missingInformation을 담는다.']
-  evidence_gaps text [note: '응답의 evidenceGaps. 사건에서 추가로 확인할 거래 사실이나 준비할 증빙에 대한 보완 노트.']
-  review_result jsonb [note: '검색 상태와 요약, 조항, 조항별 검토, 추가 증빙을 담는 정책 검토 결과 객체. 기존 행은 이전 컬럼에서 읽을 수 있다.']
+  review_result jsonb [not null, note: '정책 조항, 조항별 추가 확인 사항, 증빙 보완 메모를 담는 결과 객체.']
 
   checks {
-    `jsonb_typeof(clauses) = 'array'` [name: 'policy_rag_results_clauses_array_check']
-    `jsonb_typeof(reviews) = 'array'` [name: 'policy_rag_results_reviews_array_check']
     `jsonb_typeof(review_result) = 'object'` [name: 'policy_rag_results_review_result_object_check']
   }
 
