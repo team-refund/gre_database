@@ -73,7 +73,7 @@ CREATE TABLE "cases" (
   "merchant_email" varchar(255) NOT NULL,
   "order_number" varchar(100),
   "purchase_date" date,
-  "payment_amount" decimal(15,2), -- 원화(KRW) 기준 결제 금액
+  "payment_amount" bigint, -- 원화(KRW) 기준 결제 금액
   "created_at" timestamptz NOT NULL DEFAULT (now()),
   "updated_at" timestamptz NOT NULL DEFAULT (now()),
   "resolved_at" timestamptz
@@ -266,7 +266,8 @@ CREATE TABLE "email_draft_message_embeddings" (
   "embedded_at" timestamptz NOT NULL DEFAULT (now())
 );
 
-CREATE UNIQUE INDEX ON "case_email_threads" ("gmail_connection_id", "gmail_thread_id");
+CREATE UNIQUE INDEX "case_email_threads_case_connection_thread_uidx"
+  ON "case_email_threads" ("case_id", "gmail_connection_id", "gmail_thread_id");
 
 CREATE INDEX ON "case_email_threads" ("case_id");
 

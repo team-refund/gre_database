@@ -193,7 +193,7 @@ Table community_comments {
    order_number varchar(100)
 
    purchase_date date
-   payment_amount decimal(15,2) // 원화(KRW) 기준 결제 금액
+   payment_amount bigint // 원화(KRW) 기준 결제 금액
 
    created_at timestamptz [not null, default: `now()`]
    updated_at timestamptz [not null, default: `now()`]
@@ -458,7 +458,7 @@ Table case_email_threads {
   created_at timestamptz [not null, default: `now()`]
 
   indexes {
-    (gmail_connection_id, gmail_thread_id) [unique]
+    (case_id, gmail_connection_id, gmail_thread_id) [unique]
     (case_id)
   }
 }
