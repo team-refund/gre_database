@@ -230,9 +230,8 @@ Table community_comments {
    evidence_type varchar(50) [not null]
    description text
 
-   original_filename varchar(255) [not null]
-   stored_filename varchar(255) [not null]
-   file_path varchar(1000) [not null]
+   filename varchar(255) [not null]
+   file_data bytea [not null]
    file_size bigint [not null]
    content_type varchar(100)
 
