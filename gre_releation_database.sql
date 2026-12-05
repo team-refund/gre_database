@@ -18,7 +18,6 @@ CREATE TABLE "free_posts" (
   "title" varchar(255) NOT NULL,
   "content" text NOT NULL,
   "view_count" int NOT NULL DEFAULT 0,
-  "like_count" int NOT NULL DEFAULT 0,
   "created_at" timestamptz NOT NULL DEFAULT (now()),
   "updated_at" timestamptz NOT NULL DEFAULT (now())
 );

@@ -89,7 +89,6 @@ Table free_posts {
   content text [not null]
 
   view_count int [not null, default: 0]
-  like_count int [not null, default: 0]
 
   created_at timestamptz [not null, default: `now()`]
   updated_at timestamptz [not null, default: `now()`]
@@ -583,6 +582,7 @@ TableGroup "커뮤니티" [color: #0F766E] {
   question_posts
   dispute_posts
   community_comments
+  community_post_likes
 }
 
 TableGroup "사건, 증빙 및 타임라인" [color: #B45309] {
@@ -607,3 +607,23 @@ TableGroup "AI 판단 및 정책 검색" [color: #BE185D] {
   policy_rag_results
   policy_vector_store
 }
+
+// 세 게시판 공통 좋아요
+Table community_post_likes {
+  board_type varchar(30) [not null, note: 'free-posts, question-posts, dispute-posts']
+  post_id bigint [not null]
+  user_id bigint [not null]
+
+  indexes {
+    (board_type, post_id, user_id) [pk]
+    (user_id)
+  }
+
+  checks {
+    `board_type IN ('free-posts', 'question-posts', 'dispute-posts')` [name: 'community_post_likes_board_type_check']
+  }
+
+  Note: '게시글 존재 확인과 게시글 삭제 시 좋아요 정리는 애플리케이션에서 처리한다. 사용자 삭제 시 좋아요는 함께 삭제한다.'
+}
+
+Ref: community_post_likes.user_id > users.id [delete: cascade]
