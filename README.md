@@ -1,4 +1,19 @@
-# GRE Database Docker
+# GRE Database
+
+GRE는 해외 직구 환불·반품을 지원하는 AI 에이전트 서비스입니다. 이 저장소는 사건과 증빙, AI 분석 실행 및 결과, Gmail 이메일 초안·발송·회신, 커뮤니티, 판매처 정책 검색에 필요한 데이터베이스 스키마와 Docker 실행 환경을 관리합니다.
+
+## 데이터 모델
+
+- [전체 ERD (Draw.io)](GRE_DATABASE_ERD.drawio) · [전체 ERD 이미지](GRE_DATABASE_ERD.png)
+- [초기화 SQL](gre_releation_database.sql) · [DBML](gre_releation_database.dbml) · [DBdiagram](gre_releation_database.dbdiagram)
+- [사건·증빙·타임라인](사건·증빙·타임라인.png) · [오케스트레이터 AI](오케스트레이터AI.png) · [이메일 작성·발송·회신](이메일작성발송회신.png) · [커뮤니티](커뮤니티.png) · [회원·Gmail](회원,Gmail.png)
+
+## 관련 저장소
+
+- [gre-backend](https://github.com/team-refund/gre-backend) — Spring Boot API와 AI 에이전트
+- [gre-frontend](https://github.com/team-refund/gre-frontend) — Next.js 사용자 웹 애플리케이션
+
+## 데이터베이스 실행 환경
 
 [기술 스택 문서](https://app.notion.com/p/41bf138a33718154ac8fff50e26810d0)의 PostgreSQL 18 / pgvector 0.8.x 기준으로 구성했습니다.
 기반 이미지: `pgvector/pgvector:0.8.2-pg18-trixie`.

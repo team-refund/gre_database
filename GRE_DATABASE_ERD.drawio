@@ -1,15 +1,9 @@
 <mxfile host="65bd71144e">
     <diagram id="overview" name="전체 기능 영역">
-        <mxGraphModel dx="2936" dy="1793" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3810" pageHeight="2810" background="#f7f7f7" math="0" shadow="0" adaptiveColors="auto">
+        <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="3810" pageHeight="2810" background="#f7f7f7" math="0" shadow="0" adaptiveColors="auto">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
-                <mxCell id="title" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontColor=#334155;fontSize=38;fontStyle=1;fontColor=#2b3442;" value="GRE DB 설계 (ERD)" vertex="1">
-                    <mxGeometry height="51" width="1770" x="45" y="26" as="geometry"/>
-                </mxCell>
-                <mxCell id="subtitle" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontColor=#334155;fontSize=16;" value="전체 컬럼과 테이블 간 참조를 한 페이지에 표시합니다. 기능별 탭에서 같은 관계를 영역 단위로 확인할 수 있습니다." vertex="1">
-                    <mxGeometry height="30" width="1770" x="45" y="81" as="geometry"/>
-                </mxCell>
                 <mxCell id="identity" parent="1" style="swimlane;startSize=48;horizontal=1;html=1;rounded=0;swimlaneFillColor=#f2f7ff;fillColor=#dbeafe;fontColor=#2b3442;strokeColor=#89a9d8;strokeWidth=1;align=left;spacingLeft=15;fontStyle=1;fontSize=20;container=1;collapsible=0;" value="회원·Gmail 연동" vertex="1">
                     <mxGeometry height="495" width="1630" x="1190" y="155" as="geometry"/>
                 </mxCell>
@@ -145,7 +139,7 @@
                 <mxCell id="oauth2_authorized_client-title" parent="identity" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=19;fontStyle=1;fontColor=#263140;" value="&lt;b&gt;OAuth 인증 정보&lt;/b&gt;&lt;span style=&#39;font-weight:normal;font-size:13px;color:#596575&#39;&gt;　oauth2_authorized_client&lt;/span&gt;" vertex="1">
                     <mxGeometry height="29" width="452" x="1140" y="78" as="geometry"/>
                 </mxCell>
-                <mxCell id="area-cases" parent="1" style="swimlane;startSize=48;horizontal=1;html=1;rounded=0;swimlaneFillColor=#fff8ef;fillColor=#ffedd5;fontColor=#2b3442;strokeColor=#d2a77a;strokeWidth=1;align=left;spacingLeft=15;fontStyle=1;fontSize=20;container=1;collapsible=0;" value=" " vertex="1">
+                <mxCell id="area-cases" parent="1" style="swimlane;startSize=48;horizontal=1;html=1;rounded=0;swimlaneFillColor=#fff8ef;fillColor=#ffedd5;fontColor=#2b3442;strokeColor=#d2a77a;strokeWidth=1;align=left;spacingLeft=15;fontStyle=1;fontSize=20;container=1;collapsible=0;" value="사건·증빙·타임라인" vertex="1">
                     <mxGeometry height="740" width="1630" x="1190" y="770" as="geometry"/>
                 </mxCell>
                 <mxCell id="cases" parent="area-cases" style="group;html=1;container=1;recursiveResize=0;collapsible=0;" value="" vertex="1">
@@ -217,29 +211,26 @@
                 <mxCell id="case_evidences-attribute-4" parent="case_evidences" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="description: text ?" vertex="1">
                     <mxGeometry height="22" width="452" y="84" as="geometry"/>
                 </mxCell>
-                <mxCell id="case_evidences-attribute-5" parent="case_evidences" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="original_filename: varchar(255)" vertex="1">
+                <mxCell id="case_evidences-attribute-5" parent="case_evidences" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="filename: varchar(255)" vertex="1">
                     <mxGeometry height="22" width="452" y="106" as="geometry"/>
                 </mxCell>
-                <mxCell id="case_evidences-attribute-6" parent="case_evidences" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="stored_filename: varchar(255)" vertex="1">
+                <mxCell id="case_evidences-attribute-6" parent="case_evidences" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="file_data: bytea" vertex="1">
                     <mxGeometry height="22" width="452" y="128" as="geometry"/>
                 </mxCell>
-                <mxCell id="case_evidences-attribute-7" parent="case_evidences" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="file_path: varchar(1000)" vertex="1">
+                <mxCell id="case_evidences-attribute-8" parent="case_evidences" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="file_size: bigint" vertex="1">
                     <mxGeometry height="22" width="452" y="150" as="geometry"/>
                 </mxCell>
-                <mxCell id="case_evidences-attribute-8" parent="case_evidences" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="file_size: bigint" vertex="1">
+                <mxCell id="case_evidences-attribute-9" parent="case_evidences" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="content_type: varchar(100) ?" vertex="1">
                     <mxGeometry height="22" width="452" y="172" as="geometry"/>
                 </mxCell>
-                <mxCell id="case_evidences-attribute-9" parent="case_evidences" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="content_type: varchar(100) ?" vertex="1">
+                <mxCell id="case_evidences-attribute-10" parent="case_evidences" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="case_evidences_analysis_status: varchar(20)" vertex="1">
                     <mxGeometry height="22" width="452" y="194" as="geometry"/>
                 </mxCell>
-                <mxCell id="case_evidences-attribute-10" parent="case_evidences" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="case_evidences_analysis_status: varchar(20)" vertex="1">
+                <mxCell id="case_evidences-attribute-11" parent="case_evidences" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="created_at: timestamptz" vertex="1">
                     <mxGeometry height="22" width="452" y="216" as="geometry"/>
                 </mxCell>
-                <mxCell id="case_evidences-attribute-11" parent="case_evidences" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="created_at: timestamptz" vertex="1">
-                    <mxGeometry height="22" width="452" y="238" as="geometry"/>
-                </mxCell>
                 <mxCell id="case_evidences-attribute-12" parent="case_evidences" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="updated_at: timestamptz" vertex="1">
-                    <mxGeometry height="22" width="452" y="260" as="geometry"/>
+                    <mxGeometry height="22" width="452" y="238" as="geometry"/>
                 </mxCell>
                 <mxCell id="case_evidences-key-rule" parent="case_evidences" style="shape=line;html=1;strokeColor=#384454;strokeWidth=1.4;movable=0;resizable=0;connectable=0;" value="" vertex="1">
                     <mxGeometry height="1" width="450" x="1" y="55" as="geometry"/>
@@ -341,7 +332,7 @@
                         </Array>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="ai" parent="1" style="swimlane;startSize=48;horizontal=1;html=1;rounded=0;swimlaneFillColor=#fff5fa;fillColor=#fce7f3;fontColor=#2b3442;strokeColor=#d497b4;strokeWidth=1;align=left;spacingLeft=15;fontStyle=1;fontSize=20;container=1;collapsible=0;" value="&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; " vertex="1">
+                <mxCell id="ai" parent="1" style="swimlane;startSize=48;horizontal=1;html=1;rounded=0;swimlaneFillColor=#fff5fa;fillColor=#fce7f3;fontColor=#2b3442;strokeColor=#d497b4;strokeWidth=1;align=left;spacingLeft=15;fontStyle=1;fontSize=20;container=1;collapsible=0;" value="오케스트레이터 AI·정책" vertex="1">
                     <mxGeometry height="850" width="805" x="2920" y="730" as="geometry"/>
                 </mxCell>
                 <mxCell id="orchestrator_runs" parent="ai" style="group;html=1;container=1;recursiveResize=0;collapsible=0;" value="" vertex="1">
@@ -496,54 +487,6 @@
                 <mxCell id="email_draft_attachments-key-rule" parent="email_draft_attachments" style="shape=line;html=1;strokeColor=#384454;strokeWidth=1.4;movable=0;resizable=0;connectable=0;" value="" vertex="1">
                     <mxGeometry height="1" width="450" x="1" y="77" as="geometry"/>
                 </mxCell>
-                <mxCell id="email_draft_messages" parent="email" style="group;html=1;container=1;recursiveResize=0;collapsible=0;" value="" vertex="1">
-                    <mxGeometry height="136" width="452" x="655" y="515" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_messages-outline" parent="email_draft_messages" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=#384454;strokeWidth=2;movable=0;resizable=0;connectable=0;" value="" vertex="1">
-                    <mxGeometry height="136" width="452" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_messages-attribute-1" parent="email_draft_messages" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=14;fontStyle=1;fontColor=#293545;overflow=hidden;rotatable=0;" value="id: bigint  «PK»" vertex="1">
-                    <mxGeometry height="22" width="452" y="8" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_messages-attribute-2" parent="email_draft_messages" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=14;fontStyle=1;fontColor=#293545;overflow=hidden;rotatable=0;" value="email_draft_id: bigint  «FK»" vertex="1">
-                    <mxGeometry height="22" width="452" y="30" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_messages-attribute-3" parent="email_draft_messages" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="role: varchar(20)" vertex="1">
-                    <mxGeometry height="22" width="452" y="62" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_messages-attribute-4" parent="email_draft_messages" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="content: text" vertex="1">
-                    <mxGeometry height="22" width="452" y="84" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_messages-attribute-5" parent="email_draft_messages" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="created_at: timestamptz" vertex="1">
-                    <mxGeometry height="22" width="452" y="106" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_messages-key-rule" parent="email_draft_messages" style="shape=line;html=1;strokeColor=#384454;strokeWidth=1.4;movable=0;resizable=0;connectable=0;" value="" vertex="1">
-                    <mxGeometry height="1" width="450" x="1" y="55" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_message_embeddings" parent="email" style="group;html=1;container=1;recursiveResize=0;collapsible=0;" value="" vertex="1">
-                    <mxGeometry height="136" width="452" x="75" y="505" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_message_embeddings-outline" parent="email_draft_message_embeddings" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=#384454;strokeWidth=2;movable=0;resizable=0;connectable=0;" value="" vertex="1">
-                    <mxGeometry height="136" width="452" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_message_embeddings-attribute-1" parent="email_draft_message_embeddings" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=14;fontStyle=1;fontColor=#293545;overflow=hidden;rotatable=0;" value="id: bigint  «PK»" vertex="1">
-                    <mxGeometry height="22" width="452" y="8" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_message_embeddings-attribute-2" parent="email_draft_message_embeddings" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=14;fontStyle=1;fontColor=#293545;overflow=hidden;rotatable=0;" value="message_id: bigint  «FK»" vertex="1">
-                    <mxGeometry height="22" width="452" y="30" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_message_embeddings-attribute-3" parent="email_draft_message_embeddings" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="embedding_model: varchar(100)" vertex="1">
-                    <mxGeometry height="22" width="452" y="62" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_message_embeddings-attribute-4" parent="email_draft_message_embeddings" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="embedding: vector" vertex="1">
-                    <mxGeometry height="22" width="452" y="84" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_message_embeddings-attribute-5" parent="email_draft_message_embeddings" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="embedded_at: timestamptz" vertex="1">
-                    <mxGeometry height="22" width="452" y="106" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_message_embeddings-key-rule" parent="email_draft_message_embeddings" style="shape=line;html=1;strokeColor=#384454;strokeWidth=1.4;movable=0;resizable=0;connectable=0;" value="" vertex="1">
-                    <mxGeometry height="1" width="450" x="1" y="55" as="geometry"/>
-                </mxCell>
                 <mxCell id="email_send_attempts" parent="email" style="group;html=1;container=1;recursiveResize=0;collapsible=0;" value="" vertex="1">
                     <mxGeometry height="312" width="452" x="1175" y="130" as="geometry"/>
                 </mxCell>
@@ -674,6 +617,69 @@
                         </Array>
                     </mxGeometry>
                 </mxCell>
+                <mxCell id="email_drafts-title" parent="email" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=19;fontStyle=1;fontColor=#263140;" value="&lt;b&gt;이메일 초안&lt;/b&gt;&lt;span style=&#39;font-weight:normal;font-size:13px;color:#596575&#39;&gt;　email_drafts&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="29" width="452" x="655" y="88" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_attachments-title" parent="email" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=19;fontStyle=1;fontColor=#263140;" value="&lt;b&gt;초안 첨부 증빙&lt;/b&gt;&lt;span style=&#39;font-weight:normal;font-size:13px;color:#596575&#39;&gt;　email_draft_attachments&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="29" width="452" x="135" y="88" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_send_attempts-title" parent="email" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=19;fontStyle=1;fontColor=#263140;" value="&lt;b&gt;이메일 발송 시도&lt;/b&gt;&lt;span style=&#39;font-weight:normal;font-size:13px;color:#596575&#39;&gt;　email_send_attempts&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="29" width="452" x="1175" y="98" as="geometry"/>
+                </mxCell>
+                <mxCell id="case_email_threads-title" parent="email" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=19;fontStyle=1;fontColor=#263140;" value="&lt;b&gt;사건별 이메일 스레드&lt;/b&gt;&lt;span style=&#39;font-weight:normal;font-size:13px;color:#596575&#39;&gt;　case_email_threads&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="29" width="452" x="1820" y="88" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_messages-title" parent="email" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=19;fontStyle=1;fontColor=#263140;" value="&lt;b&gt;송수신 이메일&lt;/b&gt;&lt;span style=&#39;font-weight:normal;font-size:13px;color:#596575&#39;&gt;　email_messages&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="29" width="452" x="1820" y="473" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_messages" parent="email" style="group;html=1;container=1;recursiveResize=0;collapsible=0;" value="" vertex="1">
+                    <mxGeometry height="136" width="452" x="655" y="515" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_messages-outline" parent="email_draft_messages" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=#384454;strokeWidth=2;movable=0;resizable=0;connectable=0;" value="" vertex="1">
+                    <mxGeometry height="136" width="452" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_messages-attribute-1" parent="email_draft_messages" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=14;fontStyle=1;fontColor=#293545;overflow=hidden;rotatable=0;" value="id: bigint  «PK»" vertex="1">
+                    <mxGeometry height="22" width="452" y="8" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_messages-attribute-2" parent="email_draft_messages" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=14;fontStyle=1;fontColor=#293545;overflow=hidden;rotatable=0;" value="email_draft_id: bigint  «FK»" vertex="1">
+                    <mxGeometry height="22" width="452" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_messages-attribute-3" parent="email_draft_messages" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="role: varchar(20)" vertex="1">
+                    <mxGeometry height="22" width="452" y="62" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_messages-attribute-4" parent="email_draft_messages" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="content: text" vertex="1">
+                    <mxGeometry height="22" width="452" y="84" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_messages-attribute-5" parent="email_draft_messages" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="created_at: timestamptz" vertex="1">
+                    <mxGeometry height="22" width="452" y="106" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_messages-key-rule" parent="email_draft_messages" style="shape=line;html=1;strokeColor=#384454;strokeWidth=1.4;movable=0;resizable=0;connectable=0;" value="" vertex="1">
+                    <mxGeometry height="1" width="450" x="1" y="55" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_message_embeddings" parent="email" style="group;html=1;container=1;recursiveResize=0;collapsible=0;" value="" vertex="1">
+                    <mxGeometry height="136" width="452" x="75" y="505" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_message_embeddings-outline" parent="email_draft_message_embeddings" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=#384454;strokeWidth=2;movable=0;resizable=0;connectable=0;" value="" vertex="1">
+                    <mxGeometry height="136" width="452" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_message_embeddings-attribute-1" parent="email_draft_message_embeddings" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=14;fontStyle=1;fontColor=#293545;overflow=hidden;rotatable=0;" value="id: bigint  «PK»" vertex="1">
+                    <mxGeometry height="22" width="452" y="8" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_message_embeddings-attribute-2" parent="email_draft_message_embeddings" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=14;fontStyle=1;fontColor=#293545;overflow=hidden;rotatable=0;" value="message_id: bigint  «FK»" vertex="1">
+                    <mxGeometry height="22" width="452" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_message_embeddings-attribute-3" parent="email_draft_message_embeddings" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="embedding_model: varchar(100)" vertex="1">
+                    <mxGeometry height="22" width="452" y="62" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_message_embeddings-attribute-4" parent="email_draft_message_embeddings" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="embedding: vector" vertex="1">
+                    <mxGeometry height="22" width="452" y="84" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_message_embeddings-attribute-5" parent="email_draft_message_embeddings" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="embedded_at: timestamptz" vertex="1">
+                    <mxGeometry height="22" width="452" y="106" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_message_embeddings-key-rule" parent="email_draft_message_embeddings" style="shape=line;html=1;strokeColor=#384454;strokeWidth=1.4;movable=0;resizable=0;connectable=0;" value="" vertex="1">
+                    <mxGeometry height="1" width="450" x="1" y="55" as="geometry"/>
+                </mxCell>
                 <mxCell id="overview-edge-17" edge="1" parent="email" source="email_draft_messages" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;jettySize=auto;strokeWidth=1.7;strokeColor=#455263;fontColor=#384454;fontSize=13;defaultLabelBackgroundColor=#f7f7f7;startFill=0;endFill=0;startArrow=ERzeroToMany;endArrow=ERmandOne;exitPerimeter=0;entryPerimeter=0;startSize=10;endSize=10;exitX=0.860619;exitY=0;entryX=0.860619;entryY=1;" target="email_drafts" value="">
                     <mxGeometry relative="1" as="geometry">
                         <Array as="points"/>
@@ -687,26 +693,11 @@
                         </Array>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="email_drafts-title" parent="email" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=19;fontStyle=1;fontColor=#263140;" value="&lt;b&gt;이메일 초안&lt;/b&gt;&lt;span style=&#39;font-weight:normal;font-size:13px;color:#596575&#39;&gt;　email_drafts&lt;/span&gt;" vertex="1">
-                    <mxGeometry height="29" width="452" x="655" y="88" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_attachments-title" parent="email" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=19;fontStyle=1;fontColor=#263140;" value="&lt;b&gt;초안 첨부 증빙&lt;/b&gt;&lt;span style=&#39;font-weight:normal;font-size:13px;color:#596575&#39;&gt;　email_draft_attachments&lt;/span&gt;" vertex="1">
-                    <mxGeometry height="29" width="452" x="135" y="88" as="geometry"/>
-                </mxCell>
                 <mxCell id="email_draft_messages-title" parent="email" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=19;fontStyle=1;fontColor=#263140;" value="&lt;b&gt;초안 수정 대화&lt;/b&gt;&lt;span style=&#39;font-weight:normal;font-size:13px;color:#596575&#39;&gt;　email_draft_messages&lt;/span&gt;" vertex="1">
                     <mxGeometry height="29" width="452" x="655" y="483" as="geometry"/>
                 </mxCell>
                 <mxCell id="email_draft_message_embeddings-title" parent="email" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=19;fontStyle=1;fontColor=#263140;" value="&lt;b&gt;수정 대화 임베딩&lt;/b&gt;&lt;span style=&#39;font-weight:normal;font-size:13px;color:#596575&#39;&gt;　email_draft_message_embeddings&lt;/span&gt;" vertex="1">
                     <mxGeometry height="29" width="452" x="75" y="473" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_send_attempts-title" parent="email" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=19;fontStyle=1;fontColor=#263140;" value="&lt;b&gt;이메일 발송 시도&lt;/b&gt;&lt;span style=&#39;font-weight:normal;font-size:13px;color:#596575&#39;&gt;　email_send_attempts&lt;/span&gt;" vertex="1">
-                    <mxGeometry height="29" width="452" x="1175" y="98" as="geometry"/>
-                </mxCell>
-                <mxCell id="case_email_threads-title" parent="email" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=19;fontStyle=1;fontColor=#263140;" value="&lt;b&gt;사건별 이메일 스레드&lt;/b&gt;&lt;span style=&#39;font-weight:normal;font-size:13px;color:#596575&#39;&gt;　case_email_threads&lt;/span&gt;" vertex="1">
-                    <mxGeometry height="29" width="452" x="1820" y="88" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_messages-title" parent="email" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=19;fontStyle=1;fontColor=#263140;" value="&lt;b&gt;송수신 이메일&lt;/b&gt;&lt;span style=&#39;font-weight:normal;font-size:13px;color:#596575&#39;&gt;　email_messages&lt;/span&gt;" vertex="1">
-                    <mxGeometry height="29" width="452" x="1820" y="473" as="geometry"/>
                 </mxCell>
                 <mxCell id="community" parent="1" style="swimlane;startSize=48;horizontal=1;html=1;rounded=0;swimlaneFillColor=#f1fcf9;fillColor=#ccfbf1;fontColor=#2b3442;strokeColor=#81b7ab;strokeWidth=1;align=left;spacingLeft=15;fontStyle=1;fontSize=20;container=1;collapsible=0;" value="커뮤니티" vertex="1">
                     <mxGeometry height="1020" width="1065" x="30" y="393" as="geometry"/>
@@ -938,9 +929,6 @@
                 <mxCell id="community_post_likes-title" parent="community" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=19;fontStyle=1;fontColor=#263140;" value="&lt;b&gt;게시글 좋아요&lt;/b&gt;&lt;span style=&#39;font-weight:normal;font-size:13px;color:#596575&#39;&gt;　community_post_likes&lt;/span&gt;" vertex="1">
                     <mxGeometry height="29" width="452" x="298" y="769" as="geometry"/>
                 </mxCell>
-                <mxCell id="legend" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontColor=#334155;fontSize=17;" value="&lt;b&gt;PK&lt;/b&gt; 기본 키　 &lt;b&gt;FK&lt;/b&gt; 외래 키　 &lt;b&gt;UQ&lt;/b&gt; 고유 키　 &lt;b&gt;?&lt;/b&gt; NULL 허용　 │　 실선 DB 외래 키　 점선 애플리케이션 참조　 │　 ○ 선택　 | 1개　 삼지창 여러 개" vertex="1">
-                    <mxGeometry height="26" width="3400" x="45" y="2720" as="geometry"/>
-                </mxCell>
                 <mxCell id="overview-edge-2" edge="1" parent="1" source="cases" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;jettySize=auto;strokeWidth=1.7;strokeColor=#455263;fontColor=#384454;fontSize=13;defaultLabelBackgroundColor=#f7f7f7;startFill=0;endFill=0;startArrow=ERzeroToMany;endArrow=ERmandOne;exitPerimeter=0;entryPerimeter=0;startSize=10;endSize=10;exitX=0;exitY=0.140719;entryX=0.949115;entryY=1;" target="users" value="">
                     <mxGeometry relative="1" as="geometry">
                         <Array as="points">
@@ -1105,16 +1093,10 @@
         </mxGraphModel>
     </diagram>
     <diagram id="detail-identity" name="회원·Gmail 연동">
-        <mxGraphModel dx="2936" dy="1793" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1730" pageHeight="1208" background="#f7f7f7" math="0" shadow="0" adaptiveColors="auto">
+        <mxGraphModel dx="1231" dy="1046" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1730" pageHeight="1208" background="#f7f7f7" math="0" shadow="0" adaptiveColors="auto">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
-                <mxCell id="title" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontColor=#334155;fontSize=38;fontStyle=1;fontColor=#2b3442;" value="회원·Gmail 연동" vertex="1">
-                    <mxGeometry height="51" width="1770" x="45" y="26" as="geometry"/>
-                </mxCell>
-                <mxCell id="subtitle" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontColor=#334155;fontSize=16;" value="회원 식별, Gmail 연결 및 OAuth 인증" vertex="1">
-                    <mxGeometry height="30" width="1770" x="45" y="81" as="geometry"/>
-                </mxCell>
                 <mxCell id="zone" parent="1" style="swimlane;startSize=48;horizontal=1;html=1;rounded=0;swimlaneFillColor=#f2f7ff;fillColor=#dbeafe;fontColor=#2b3442;strokeColor=#89a9d8;strokeWidth=1;align=left;spacingLeft=15;fontStyle=1;fontSize=20;container=1;collapsible=0;" value="회원·Gmail 연동" vertex="1">
                     <mxGeometry height="400" width="1620" x="38" y="130" as="geometry"/>
                 </mxCell>
@@ -1254,23 +1236,14 @@
                 <mxCell id="oauth2_authorized_client-title" parent="zone" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=19;fontStyle=1;fontColor=#263140;" value="&lt;b&gt;OAuth 인증 정보&lt;/b&gt;&lt;span style=&#39;font-weight:normal;font-size:13px;color:#596575&#39;&gt;　oauth2_authorized_client&lt;/span&gt;" vertex="1">
                     <mxGeometry height="29" width="452" x="1095" y="93" as="geometry"/>
                 </mxCell>
-                <mxCell id="note" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontColor=#334155;fontSize=14;" value="OAuth 연결의 두 컬럼 조합과 Gmail 연결의 user_id에는 고유 제약이 있습니다." vertex="1">
-                    <mxGeometry height="36" width="1600" x="38" y="530" as="geometry"/>
-                </mxCell>
             </root>
         </mxGraphModel>
     </diagram>
     <diagram id="detail-cases" name="사건·증빙·타임라인">
-        <mxGraphModel dx="1957" dy="1195" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1730" pageHeight="1208" background="#f7f7f7" math="0" shadow="0" adaptiveColors="auto">
+        <mxGraphModel dx="1666" dy="1890" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1730" pageHeight="1208" background="#f7f7f7" math="0" shadow="0" adaptiveColors="auto">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
-                <mxCell id="title" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontColor=#334155;fontSize=38;fontStyle=1;fontColor=#2b3442;" value="사건·증빙·타임라인" vertex="1">
-                    <mxGeometry height="51" width="1770" x="45" y="26" as="geometry"/>
-                </mxCell>
-                <mxCell id="subtitle" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontColor=#334155;fontSize=16;" value="사건의 현재 상태, 상태 이력, 증빙 및 사용자 질문" vertex="1">
-                    <mxGeometry height="30" width="1770" x="45" y="81" as="geometry"/>
-                </mxCell>
                 <mxCell id="zone" parent="1" style="swimlane;startSize=48;horizontal=1;html=1;rounded=0;swimlaneFillColor=#fff8ef;fillColor=#ffedd5;fontColor=#2b3442;strokeColor=#d2a77a;strokeWidth=1;align=left;spacingLeft=15;fontStyle=1;fontSize=20;container=1;collapsible=0;" value="사건·증빙·타임라인" vertex="1">
                     <mxGeometry height="1000" width="1620" x="38" y="130" as="geometry"/>
                 </mxCell>
@@ -1346,29 +1319,26 @@
                 <mxCell id="case_evidences-attribute-4" parent="case_evidences" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="description: text ?" vertex="1">
                     <mxGeometry height="22" width="452" y="84" as="geometry"/>
                 </mxCell>
-                <mxCell id="case_evidences-attribute-5" parent="case_evidences" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="original_filename: varchar(255)" vertex="1">
+                <mxCell id="case_evidences-attribute-5" parent="case_evidences" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="filename: varchar(255)" vertex="1">
                     <mxGeometry height="22" width="452" y="106" as="geometry"/>
                 </mxCell>
-                <mxCell id="case_evidences-attribute-6" parent="case_evidences" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="stored_filename: varchar(255)" vertex="1">
+                <mxCell id="case_evidences-attribute-6" parent="case_evidences" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="file_data: bytea" vertex="1">
                     <mxGeometry height="22" width="452" y="128" as="geometry"/>
                 </mxCell>
-                <mxCell id="case_evidences-attribute-7" parent="case_evidences" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="file_path: varchar(1000)" vertex="1">
+                <mxCell id="case_evidences-attribute-8" parent="case_evidences" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="file_size: bigint" vertex="1">
                     <mxGeometry height="22" width="452" y="150" as="geometry"/>
                 </mxCell>
-                <mxCell id="case_evidences-attribute-8" parent="case_evidences" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="file_size: bigint" vertex="1">
+                <mxCell id="case_evidences-attribute-9" parent="case_evidences" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="content_type: varchar(100) ?" vertex="1">
                     <mxGeometry height="22" width="452" y="172" as="geometry"/>
                 </mxCell>
-                <mxCell id="case_evidences-attribute-9" parent="case_evidences" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="content_type: varchar(100) ?" vertex="1">
+                <mxCell id="case_evidences-attribute-10" parent="case_evidences" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="case_evidences_analysis_status: varchar(20)" vertex="1">
                     <mxGeometry height="22" width="452" y="194" as="geometry"/>
                 </mxCell>
-                <mxCell id="case_evidences-attribute-10" parent="case_evidences" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="case_evidences_analysis_status: varchar(20)" vertex="1">
+                <mxCell id="case_evidences-attribute-11" parent="case_evidences" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="created_at: timestamptz" vertex="1">
                     <mxGeometry height="22" width="452" y="216" as="geometry"/>
                 </mxCell>
-                <mxCell id="case_evidences-attribute-11" parent="case_evidences" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="created_at: timestamptz" vertex="1">
-                    <mxGeometry height="22" width="452" y="238" as="geometry"/>
-                </mxCell>
                 <mxCell id="case_evidences-attribute-12" parent="case_evidences" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="updated_at: timestamptz" vertex="1">
-                    <mxGeometry height="22" width="452" y="260" as="geometry"/>
+                    <mxGeometry height="22" width="452" y="238" as="geometry"/>
                 </mxCell>
                 <mxCell id="case_evidences-key-rule" parent="case_evidences" style="shape=line;html=1;strokeColor=#384454;strokeWidth=1.4;movable=0;resizable=0;connectable=0;" value="" vertex="1">
                     <mxGeometry height="1" width="450" x="1" y="55" as="geometry"/>
@@ -1518,23 +1488,14 @@
                 <mxCell id="bundle-1-trunk" edge="1" parent="zone" source="bundle-1-joint-1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeWidth=1.7;strokeColor=#455263;startArrow=none;endArrow=ERmandOne;endSize=10;endFill=0;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0.880531;entryY=1;entryPerimeter=0;" target="cases" value="">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="note" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontColor=#334155;fontSize=14;" value="사건 상태 이력은 상태, 사유, 기록 시점을 저장합니다. 추가 질문은 사건과 질문을 만든 Run을 함께 참조합니다." vertex="1">
-                    <mxGeometry height="36" width="1600" x="45" y="1146" as="geometry"/>
-                </mxCell>
             </root>
         </mxGraphModel>
     </diagram>
     <diagram id="detail-ai" name="오케스트레이터 AI·정책">
-        <mxGraphModel dx="1713" dy="1046" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1730" pageHeight="1208" background="#f7f7f7" math="0" shadow="0" adaptiveColors="auto">
+        <mxGraphModel dx="1847" dy="1569" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1730" pageHeight="1208" background="#f7f7f7" math="0" shadow="0" adaptiveColors="auto">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
-                <mxCell id="title" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontColor=#334155;fontSize=38;fontStyle=1;fontColor=#2b3442;" value="오케스트레이터 AI·정책" vertex="1">
-                    <mxGeometry height="51" width="1770" x="45" y="26" as="geometry"/>
-                </mxCell>
-                <mxCell id="subtitle" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontColor=#334155;fontSize=16;" value="분석 Run, 정책 검토 결과 및 정책 벡터 검색" vertex="1">
-                    <mxGeometry height="30" width="1770" x="45" y="81" as="geometry"/>
-                </mxCell>
                 <mxCell id="zone" parent="1" style="swimlane;startSize=48;horizontal=1;html=1;rounded=0;swimlaneFillColor=#fff5fa;fillColor=#fce7f3;fontColor=#2b3442;strokeColor=#d497b4;strokeWidth=1;align=left;spacingLeft=15;fontStyle=1;fontSize=20;container=1;collapsible=0;" value="오케스트레이터 AI·정책" vertex="1">
                     <mxGeometry height="610" width="1620" x="38" y="130" as="geometry"/>
                 </mxCell>
@@ -1656,23 +1617,14 @@
                 <mxCell id="cases-title" parent="zone" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=19;fontStyle=1;fontColor=#526070;" value="&lt;b&gt;사건&lt;/b&gt;&lt;span style=&#39;font-weight:normal;font-size:13px;color:#596575&#39;&gt;　cases · 연결 테이블&lt;/span&gt;" vertex="1">
                     <mxGeometry height="29" width="452" x="25" y="73" as="geometry"/>
                 </mxCell>
-                <mxCell id="note" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontColor=#334155;fontSize=14;" value="정책 검색 벡터는 검색 입력 자료입니다. 정책 검토 결과와 직접 연결하는 외래 키는 없습니다." vertex="1">
-                    <mxGeometry height="36" width="1600" x="38" y="740" as="geometry"/>
-                </mxCell>
             </root>
         </mxGraphModel>
     </diagram>
     <diagram id="detail-email" name="이메일 작성·발송·회신">
-        <mxGraphModel dx="2055" dy="1255" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1730" pageHeight="1378" background="#f7f7f7" math="0" shadow="0" adaptiveColors="auto">
+        <mxGraphModel dx="1019" dy="866" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1730" pageHeight="1378" background="#f7f7f7" math="0" shadow="0" adaptiveColors="auto">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
-                <mxCell id="title" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontColor=#334155;fontSize=38;fontStyle=1;fontColor=#2b3442;" value="이메일 작성·발송·회신" vertex="1">
-                    <mxGeometry height="51" width="1770" x="45" y="26" as="geometry"/>
-                </mxCell>
-                <mxCell id="subtitle" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontColor=#334155;fontSize=16;" value="초안, 증빙 첨부, 수정 대화, 발송 시도, Gmail 스레드와 메시지" vertex="1">
-                    <mxGeometry height="30" width="1770" x="45" y="81" as="geometry"/>
-                </mxCell>
                 <mxCell id="zone" parent="1" style="swimlane;startSize=48;horizontal=1;html=1;rounded=0;swimlaneFillColor=#f8f5ff;fillColor=#ede9fe;fontColor=#2b3442;strokeColor=#aa9bc8;strokeWidth=1;align=left;spacingLeft=15;fontStyle=1;fontSize=20;container=1;collapsible=0;" value="이메일 작성·발송·회신" vertex="1">
                     <mxGeometry height="1170" width="1620" x="38" y="130" as="geometry"/>
                 </mxCell>
@@ -1735,54 +1687,6 @@
                 </mxCell>
                 <mxCell id="email_draft_attachments-key-rule" parent="email_draft_attachments" style="shape=line;html=1;strokeColor=#384454;strokeWidth=1.4;movable=0;resizable=0;connectable=0;" value="" vertex="1">
                     <mxGeometry height="1" width="450" x="1" y="77" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_messages" parent="zone" style="group;html=1;container=1;recursiveResize=0;collapsible=0;" value="" vertex="1">
-                    <mxGeometry height="136" width="452" x="25" y="645" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_messages-outline" parent="email_draft_messages" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=#384454;strokeWidth=2;movable=0;resizable=0;connectable=0;" value="" vertex="1">
-                    <mxGeometry height="136" width="452" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_messages-attribute-1" parent="email_draft_messages" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=14;fontStyle=1;fontColor=#293545;overflow=hidden;rotatable=0;" value="id: bigint  «PK»" vertex="1">
-                    <mxGeometry height="22" width="452" y="8" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_messages-attribute-2" parent="email_draft_messages" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=14;fontStyle=1;fontColor=#293545;overflow=hidden;rotatable=0;" value="email_draft_id: bigint  «FK»" vertex="1">
-                    <mxGeometry height="22" width="452" y="30" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_messages-attribute-3" parent="email_draft_messages" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="role: varchar(20)" vertex="1">
-                    <mxGeometry height="22" width="452" y="62" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_messages-attribute-4" parent="email_draft_messages" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="content: text" vertex="1">
-                    <mxGeometry height="22" width="452" y="84" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_messages-attribute-5" parent="email_draft_messages" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="created_at: timestamptz" vertex="1">
-                    <mxGeometry height="22" width="452" y="106" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_messages-key-rule" parent="email_draft_messages" style="shape=line;html=1;strokeColor=#384454;strokeWidth=1.4;movable=0;resizable=0;connectable=0;" value="" vertex="1">
-                    <mxGeometry height="1" width="450" x="1" y="55" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_message_embeddings" parent="zone" style="group;html=1;container=1;recursiveResize=0;collapsible=0;" value="" vertex="1">
-                    <mxGeometry height="136" width="452" x="25" y="864" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_message_embeddings-outline" parent="email_draft_message_embeddings" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=#384454;strokeWidth=2;movable=0;resizable=0;connectable=0;" value="" vertex="1">
-                    <mxGeometry height="136" width="452" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_message_embeddings-attribute-1" parent="email_draft_message_embeddings" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=14;fontStyle=1;fontColor=#293545;overflow=hidden;rotatable=0;" value="id: bigint  «PK»" vertex="1">
-                    <mxGeometry height="22" width="452" y="8" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_message_embeddings-attribute-2" parent="email_draft_message_embeddings" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=14;fontStyle=1;fontColor=#293545;overflow=hidden;rotatable=0;" value="message_id: bigint  «FK»" vertex="1">
-                    <mxGeometry height="22" width="452" y="30" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_message_embeddings-attribute-3" parent="email_draft_message_embeddings" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="embedding_model: varchar(100)" vertex="1">
-                    <mxGeometry height="22" width="452" y="62" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_message_embeddings-attribute-4" parent="email_draft_message_embeddings" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="embedding: vector" vertex="1">
-                    <mxGeometry height="22" width="452" y="84" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_message_embeddings-attribute-5" parent="email_draft_message_embeddings" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="embedded_at: timestamptz" vertex="1">
-                    <mxGeometry height="22" width="452" y="106" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_message_embeddings-key-rule" parent="email_draft_message_embeddings" style="shape=line;html=1;strokeColor=#384454;strokeWidth=1.4;movable=0;resizable=0;connectable=0;" value="" vertex="1">
-                    <mxGeometry height="1" width="450" x="1" y="55" as="geometry"/>
                 </mxCell>
                 <mxCell id="email_send_attempts" parent="zone" style="group;html=1;container=1;recursiveResize=0;collapsible=0;" value="" vertex="1">
                     <mxGeometry height="312" width="452" x="1095" y="265" as="geometry"/>
@@ -1976,30 +1880,11 @@
                         <Array as="points"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="rel-8" edge="1" parent="zone" source="email_draft_messages" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;jettySize=auto;strokeWidth=1.7;strokeColor=#455263;fontColor=#384454;fontSize=13;defaultLabelBackgroundColor=#f7f7f7;startFill=0;endFill=0;startArrow=ERzeroToMany;endArrow=ERmandOne;exitPerimeter=0;entryPerimeter=0;startSize=10;endSize=10;exitX=0.860619;exitY=0;entryX=0.860619;entryY=1;" target="email_drafts" value="">
-                    <mxGeometry relative="1" as="geometry">
-                        <Array as="points"/>
-                    </mxGeometry>
-                </mxCell>
-                <mxCell id="rel-9" edge="1" parent="zone" source="email_draft_message_embeddings" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;jettySize=auto;strokeWidth=1.7;strokeColor=#455263;fontColor=#384454;fontSize=13;defaultLabelBackgroundColor=#f7f7f7;startFill=0;endFill=0;startArrow=ERzeroToMany;endArrow=ERmandOne;exitPerimeter=0;entryPerimeter=0;startSize=10;endSize=10;exitX=0;exitY=0.139706;entryX=0;entryY=0.948529;" target="email_draft_messages" value="">
-                    <mxGeometry relative="1" as="geometry">
-                        <Array as="points">
-                            <mxPoint x="1" y="883"/>
-                            <mxPoint x="1" y="774"/>
-                        </Array>
-                    </mxGeometry>
-                </mxCell>
                 <mxCell id="email_drafts-title" parent="zone" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=19;fontStyle=1;fontColor=#263140;" value="&lt;b&gt;이메일 초안&lt;/b&gt;&lt;span style=&#39;font-weight:normal;font-size:13px;color:#596575&#39;&gt;　email_drafts&lt;/span&gt;" vertex="1">
                     <mxGeometry height="29" width="452" x="25" y="278" as="geometry"/>
                 </mxCell>
                 <mxCell id="email_draft_attachments-title" parent="zone" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=19;fontStyle=1;fontColor=#263140;" value="&lt;b&gt;초안 첨부 증빙&lt;/b&gt;&lt;span style=&#39;font-weight:normal;font-size:13px;color:#596575&#39;&gt;　email_draft_attachments&lt;/span&gt;" vertex="1">
                     <mxGeometry height="29" width="452" x="560" y="278" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_messages-title" parent="zone" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=19;fontStyle=1;fontColor=#263140;" value="&lt;b&gt;초안 수정 대화&lt;/b&gt;&lt;span style=&#39;font-weight:normal;font-size:13px;color:#596575&#39;&gt;　email_draft_messages&lt;/span&gt;" vertex="1">
-                    <mxGeometry height="29" width="452" x="25" y="613" as="geometry"/>
-                </mxCell>
-                <mxCell id="email_draft_message_embeddings-title" parent="zone" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=19;fontStyle=1;fontColor=#263140;" value="&lt;b&gt;수정 대화 임베딩&lt;/b&gt;&lt;span style=&#39;font-weight:normal;font-size:13px;color:#596575&#39;&gt;　email_draft_message_embeddings&lt;/span&gt;" vertex="1">
-                    <mxGeometry height="29" width="452" x="25" y="832" as="geometry"/>
                 </mxCell>
                 <mxCell id="email_send_attempts-title" parent="zone" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=19;fontStyle=1;fontColor=#263140;" value="&lt;b&gt;이메일 발송 시도&lt;/b&gt;&lt;span style=&#39;font-weight:normal;font-size:13px;color:#596575&#39;&gt;　email_send_attempts&lt;/span&gt;" vertex="1">
                     <mxGeometry height="29" width="452" x="1095" y="233" as="geometry"/>
@@ -2019,23 +1904,81 @@
                 <mxCell id="gmail_connections-title" parent="zone" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=19;fontStyle=1;fontColor=#526070;" value="&lt;b&gt;Gmail 연동&lt;/b&gt;&lt;span style=&#39;font-weight:normal;font-size:13px;color:#596575&#39;&gt;　gmail_connections · 연결 테이블&lt;/span&gt;" vertex="1">
                     <mxGeometry height="29" width="452" x="1095" y="88" as="geometry"/>
                 </mxCell>
-                <mxCell id="note" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontColor=#334155;fontSize=14;" value="첨부는 초안과 증빙을 연결합니다. 발송 시도는 초안당 한 행이며, 실패 후 재발송은 해당 행을 다시 선점합니다." vertex="1">
-                    <mxGeometry height="36" width="1600" x="45" y="1316" as="geometry"/>
+                <mxCell id="email_draft_messages" parent="zone" style="group;html=1;container=1;recursiveResize=0;collapsible=0;" value="" vertex="1">
+                    <mxGeometry height="136" width="452" x="25" y="645" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_messages-outline" parent="email_draft_messages" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=#384454;strokeWidth=2;movable=0;resizable=0;connectable=0;" value="" vertex="1">
+                    <mxGeometry height="136" width="452" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_messages-attribute-1" parent="email_draft_messages" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=14;fontStyle=1;fontColor=#293545;overflow=hidden;rotatable=0;" value="id: bigint  «PK»" vertex="1">
+                    <mxGeometry height="22" width="452" y="8" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_messages-attribute-2" parent="email_draft_messages" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=14;fontStyle=1;fontColor=#293545;overflow=hidden;rotatable=0;" value="email_draft_id: bigint  «FK»" vertex="1">
+                    <mxGeometry height="22" width="452" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_messages-attribute-3" parent="email_draft_messages" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="role: varchar(20)" vertex="1">
+                    <mxGeometry height="22" width="452" y="62" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_messages-attribute-4" parent="email_draft_messages" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="content: text" vertex="1">
+                    <mxGeometry height="22" width="452" y="84" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_messages-attribute-5" parent="email_draft_messages" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="created_at: timestamptz" vertex="1">
+                    <mxGeometry height="22" width="452" y="106" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_messages-key-rule" parent="email_draft_messages" style="shape=line;html=1;strokeColor=#384454;strokeWidth=1.4;movable=0;resizable=0;connectable=0;" value="" vertex="1">
+                    <mxGeometry height="1" width="450" x="1" y="55" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_message_embeddings" parent="zone" style="group;html=1;container=1;recursiveResize=0;collapsible=0;" value="" vertex="1">
+                    <mxGeometry height="136" width="452" x="25" y="864" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_message_embeddings-outline" parent="email_draft_message_embeddings" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=#384454;strokeWidth=2;movable=0;resizable=0;connectable=0;" value="" vertex="1">
+                    <mxGeometry height="136" width="452" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_message_embeddings-attribute-1" parent="email_draft_message_embeddings" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=14;fontStyle=1;fontColor=#293545;overflow=hidden;rotatable=0;" value="id: bigint  «PK»" vertex="1">
+                    <mxGeometry height="22" width="452" y="8" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_message_embeddings-attribute-2" parent="email_draft_message_embeddings" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=14;fontStyle=1;fontColor=#293545;overflow=hidden;rotatable=0;" value="message_id: bigint  «FK»" vertex="1">
+                    <mxGeometry height="22" width="452" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_message_embeddings-attribute-3" parent="email_draft_message_embeddings" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="embedding_model: varchar(100)" vertex="1">
+                    <mxGeometry height="22" width="452" y="62" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_message_embeddings-attribute-4" parent="email_draft_message_embeddings" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="embedding: vector" vertex="1">
+                    <mxGeometry height="22" width="452" y="84" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_message_embeddings-attribute-5" parent="email_draft_message_embeddings" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=11;spacingRight=6;fontFamily=Consolas;fontSize=13;fontColor=#384454;overflow=hidden;rotatable=0;" value="embedded_at: timestamptz" vertex="1">
+                    <mxGeometry height="22" width="452" y="106" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_message_embeddings-key-rule" parent="email_draft_message_embeddings" style="shape=line;html=1;strokeColor=#384454;strokeWidth=1.4;movable=0;resizable=0;connectable=0;" value="" vertex="1">
+                    <mxGeometry height="1" width="450" x="1" y="55" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel-8" edge="1" parent="zone" source="email_draft_messages" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;jettySize=auto;strokeWidth=1.7;strokeColor=#455263;fontColor=#384454;fontSize=13;defaultLabelBackgroundColor=#f7f7f7;startFill=0;endFill=0;startArrow=ERzeroToMany;endArrow=ERmandOne;exitPerimeter=0;entryPerimeter=0;startSize=10;endSize=10;exitX=0.860619;exitY=0;entryX=0.860619;entryY=1;" target="email_drafts" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rel-9" edge="1" parent="zone" source="email_draft_message_embeddings" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;jettySize=auto;strokeWidth=1.7;strokeColor=#455263;fontColor=#384454;fontSize=13;defaultLabelBackgroundColor=#f7f7f7;startFill=0;endFill=0;startArrow=ERzeroToMany;endArrow=ERmandOne;exitPerimeter=0;entryPerimeter=0;startSize=10;endSize=10;exitX=0;exitY=0.139706;entryX=0;entryY=0.948529;" target="email_draft_messages" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1" y="883"/>
+                            <mxPoint x="1" y="774"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="email_draft_messages-title" parent="zone" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=19;fontStyle=1;fontColor=#263140;" value="&lt;b&gt;초안 수정 대화&lt;/b&gt;&lt;span style=&#39;font-weight:normal;font-size:13px;color:#596575&#39;&gt;　email_draft_messages&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="29" width="452" x="25" y="613" as="geometry"/>
+                </mxCell>
+                <mxCell id="email_draft_message_embeddings-title" parent="zone" style="text;html=1;align=left;verticalAlign=middle;spacing=0;fontSize=19;fontStyle=1;fontColor=#263140;" value="&lt;b&gt;수정 대화 임베딩&lt;/b&gt;&lt;span style=&#39;font-weight:normal;font-size:13px;color:#596575&#39;&gt;　email_draft_message_embeddings&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="29" width="452" x="25" y="832" as="geometry"/>
                 </mxCell>
             </root>
         </mxGraphModel>
     </diagram>
     <diagram id="detail-community" name="커뮤니티">
-        <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1730" pageHeight="1208" background="#f7f7f7" math="0" shadow="0" adaptiveColors="auto">
+        <mxGraphModel dx="1847" dy="1569" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1730" pageHeight="1208" background="#f7f7f7" math="0" shadow="0" adaptiveColors="auto">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
-                <mxCell id="title" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontColor=#334155;fontSize=38;fontStyle=1;fontColor=#2b3442;" value="커뮤니티" vertex="1">
-                    <mxGeometry height="51" width="1770" x="45" y="26" as="geometry"/>
-                </mxCell>
-                <mxCell id="subtitle" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontColor=#334155;fontSize=16;" value="게시판별 게시글, 댓글, 채택 댓글 및 공통 좋아요" vertex="1">
-                    <mxGeometry height="30" width="1770" x="45" y="81" as="geometry"/>
-                </mxCell>
                 <mxCell id="zone" parent="1" style="swimlane;startSize=48;horizontal=1;html=1;rounded=0;swimlaneFillColor=#f1fcf9;fillColor=#ccfbf1;fontColor=#2b3442;strokeColor=#81b7ab;strokeWidth=1;align=left;spacingLeft=15;fontStyle=1;fontSize=20;container=1;collapsible=0;" value="커뮤니티" vertex="1">
                     <mxGeometry height="1000" width="1620" x="38" y="130" as="geometry"/>
                 </mxCell>
@@ -2348,9 +2291,6 @@
                     <mxGeometry relative="1" as="geometry">
                         <Array as="points"/>
                     </mxGeometry>
-                </mxCell>
-                <mxCell id="note" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontColor=#334155;fontSize=14;" value="좋아요는 게시판 유형과 게시글 ID를 애플리케이션에서 확인합니다. 질문의 채택 댓글과 댓글이 속한 질문은 별도 외래 키입니다." vertex="1">
-                    <mxGeometry height="36" width="1600" x="45" y="1146" as="geometry"/>
                 </mxCell>
             </root>
         </mxGraphModel>
